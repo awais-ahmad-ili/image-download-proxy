@@ -1,11 +1,11 @@
 # Image Download Proxy
 
-Vercel serverless function that proxies image downloads and returns base64 data URLs.
+Express.js application that proxies image downloads and returns base64 data URLs.
 
 ## API
 
 ```
-GET /api/proxy?url=<image_url>
+GET /proxy?url=<image_url>
 ```
 
 ### Response
@@ -29,7 +29,7 @@ GET /api/proxy?url=<image_url>
 ### Usage
 
 ```javascript
-const response = await fetch("/api/proxy?url=https://example.com/image.jpg");
+const response = await fetch("/proxy?url=https://example.com/image.jpg");
 const data = await response.json();
 
 if (data.dataUrl) {
@@ -39,17 +39,26 @@ if (data.dataUrl) {
 }
 ```
 
+## Local Development
+
+1. **Install dependencies:**
+
+   ```bash
+   npm install
+   ```
+
+2. **Start development server:**
+
+   ```bash
+   npm run dev
+   ```
+
+3. **Test endpoints:**
+   - Health check: `http://localhost:3000/`
+   - Image proxy: `http://localhost:3000/proxy?url=https://example.com/image.jpg`
+
 ## Deployment
 
 ```bash
-npm i -g vercel
-vercel --prod
+npm run deploy
 ```
-
-## Local Development
-
-```bash
-npm run dev
-```
-
-Test: `http://localhost:3000/api/proxy?url=https://example.com/image.jpg`

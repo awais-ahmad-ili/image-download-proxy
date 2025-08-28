@@ -1,20 +1,21 @@
-export default async function handler(req, res) {
-  // Enable CORS
+const express = require("express");
+const app = express();
+
+// Enable CORS middleware
+app.use((req, res, next) => {
   res.setHeader("Access-Control-Allow-Origin", "*");
   res.setHeader("Access-Control-Allow-Methods", "GET, OPTIONS");
   res.setHeader("Access-Control-Allow-Headers", "Content-Type");
+  next();
+});
 
-  // Handle preflight requests
-  if (req.method === "OPTIONS") {
-    res.status(200).end();
-    return;
-  }
+// Handle preflight requests
+app.options("*", (req, res) => {
+  res.status(200).end();
+});
 
-  // Only allow GET requests
-  if (req.method !== "GET") {
-    return res.status(405).json({ error: "Method not allowed" });
-  }
-
+// Image proxy endpoint
+app.get("/proxy", async (req, res) => {
   try {
     const { url } = req.query;
 
@@ -60,4 +61,18 @@ export default async function handler(req, res) {
       error: "Failed to proxy image",
     });
   }
+});
+
+// Health check endpoint
+app.get("/", (req, res) => {
+  res.send("Image Proxy API is running");
+});
+
+// Start server for local development
+if (process.env.NODE_ENV !== "production") {
+  app.listen(3000, () => {
+    console.log("Server ready on port 3000.");
+  });
 }
+
+module.exports = app;

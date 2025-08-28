@@ -1,6 +1,13 @@
 {
+  "version": 2,
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/api"
+    }
+  ],
   "functions": {
-    "api/proxy.js": {
+    "api/index.js": {
       "maxDuration": 30
     }
   }
